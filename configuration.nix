@@ -104,7 +104,11 @@
       "zoom"
     ];
     # App Store apps, installed via `mas`; requires being signed in to the App Store.
+    # Once this is non-empty, cleanup also uninstalls App Store apps not listed here.
     masApps = {
+      "1Password for Safari" = 1569813296;
+      HP = 1474276998;
+      Things = 904280696;
       Xcode = 497799835;
     };
   };
