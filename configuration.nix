@@ -45,7 +45,8 @@
   };
   homebrew = {
     enable = true;
-    onActivation.autoUpdate = true;
+    # Off: auto-update during `brew bundle` makes the masApps step think mas is missing and fail.
+    onActivation.autoUpdate = false;
     onActivation.extraFlags = [ "--force" ];
     # Uninstall (and remove data for) anything not listed below on each rebuild.
     onActivation.cleanup = "zap";
@@ -59,6 +60,8 @@
       "mole"                       # Mac cleaner; nixpkgs `mole` is a different tool
       "mysql"                      # run locally via `brew services`
       "cliclick"                   # not packaged in nixpkgs
+      "cocoapods"                  # Expo iOS builds; brew's Ruby avoids nixpkgs toolchain issues with Xcode
+      "mas"                        # needed by masApps; listed so bundle sees it and cleanup keeps it
       "getsentry/xcodebuildmcp/xcodebuildmcp"
     ];
     # GUI apps: casks either way. One flat alphabetical list -- every cask
@@ -100,5 +103,9 @@
       "zed"
       "zoom"
     ];
+    # App Store apps, installed via `mas`; requires being signed in to the App Store.
+    masApps = {
+      Xcode = 497799835;
+    };
   };
 }
