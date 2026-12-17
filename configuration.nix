@@ -68,7 +68,6 @@
     # installed on this machine is declared here, so cleanup is safe to enable.
     casks = [
       "1password"
-      "balenaetcher"
       "brainfm"
       "brave-browser"
       "burp-suite"
@@ -79,6 +78,7 @@
       "codex-app"
       "conductor"
       "discord"
+      "etcher"
       "fixkey"
       "ghostty"
       "herdr-app"
