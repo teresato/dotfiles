@@ -90,6 +90,7 @@
       "raindropio"
       "raycast"
       "rectangle"
+      "rex-app"
       "secretive"
       "signal"
       "slack"
